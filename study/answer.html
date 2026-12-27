@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基米奈 · 为什么梯度下降会越走越远？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8f8fd;--ink:#29273f;--muted:#716e86;--violet:#604aca;--bubble:#eeebff;--line:#e2dff0;--paper:white}
+@media(prefers-color-scheme:dark){:root{--bg:#11121b;--ink:#eceaf6;--muted:#b6b3cc;--violet:#b8a9ff;--bubble:#343052;--line:#313246;--paper:#1c1d2b}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0 auto;max-width:740px;padding:26px clamp(14px,4vw,34px) 60px;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;gap:12px;font-size:18px}
+small{margin-left:auto;color:var(--muted);font-size:13px}
+i{display:grid;place-items:center;font:italic 600 20px Georgia;width:35px;height:35px;border-radius:12px;background:var(--violet);color:var(--bg)}
+h1{font-size:17px;line-height:1.55;background:var(--bubble);margin:23px 0 25px auto;border-radius:19px 19px 4px 19px;padding:12px 17px;width:fit-content;font-weight:500;max-width:94%}
+h2{font-size:18px;margin:30px 0 7px}p{margin:10px 0 15px}
+iframe{width:100%;display:block;border:0;border-radius:15px}
+button{font:inherit;font-weight:600;color:var(--violet);background:none;border:0;border-bottom:1px dashed;padding:0 3px;cursor:pointer}
+dialog{width:min(760px,95%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px}dialog::backdrop{background:#11102080}
+dialog button{display:block;margin-left:auto;border:none}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;font:14px/1.6 inherit;background:var(--paper);color:inherit;padding:12px;resize:vertical}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<header><i>ƒ</i><b>基米奈</b><small>离线示例 · 数学与代码</small></header>
+<main>
+<h1>明明顺着梯度往下走，怎么反而离最低点越来越远？</h1>
+<p>方向选对了，步子也可能迈得太大。拿 <b>f(x) = x²</b> 来试，从 x = 3 出发，把学习率调到 <button id="fast">1.1</button>，再和 <button id="slow">0.25</button> 比较。看橙色点离谷底有多远。</p>
+<iframe title="调整梯度下降的学习率" height="520" id="graph"></iframe>
+<h2>为什么分界点恰好是 1？</h2>
+<p>每更新一次，横坐标就乘上同一个数。点等号看这个数是怎么算出来的。</p>
+<iframe title="展开更新式" height="300" id="proof"></iframe>
+<p>学习率是 1.1 时，这个数等于 −1.2。负号让点跳到另一侧，绝对值 1.2 让距离每次增加 20%。把学习率改到 1，点就会在两边来回跳，距离不变。</p>
+<h2>把同一个过程写成 Python</h2>
+<p>点「下一步」看变量怎么变。走到第 2 行时，试着把 <b>rate</b> 改成 0.5，猜猜下次输出会是多少。</p>
+<iframe title="单步执行梯度下降" height="490" id="code"></iframe>
+</main>
+<footer><b>追问草稿</b>　<small>只在本页预览，不会发送</small>
+<textarea id="draft" rows="5" placeholder="从上面的任意一步追问，问题会出现在这里。"></textarea></footer>
+<dialog id="room"><button id="close">收起 ×</button><iframe id="zoom" title="放大查看" style="height:74vh"></iframe></dialog>
+<!--SOUND-->
+<script>
+const source=/*BUNDLE*/
+const find=id=>document.getElementById(id)
+let review='[]'
+const frames=[]
+function mount(id,kind,body,progress='',claude=false){
+  const frame=find(id),inline=id!=='zoom'
+  if(!frames.includes(frame))frames.push(frame)
+  frame.onload=()=>{
+    const w=frame.contentWindow
+    w.KimiStudy={postMessage(raw){
+      const message=JSON.parse(raw),t=message.text
+      switch(message.kind){
+        case 'sound':window.playFeedback(t);break
+        case 'height':frame.height=Math.max(56,Math.min(1900,+t));break
+        case 'expand':find('room').showModal();mount('zoom',kind,body,t,claude);break
+        case 'draft':if(find('room').open)find('room').close();find('draft').value=t;find('draft').scrollIntoView({block:'center'});find('draft').focus();break
+        case 'save':review=t;frames.forEach(f=>f.contentWindow?.setReview?.(t));break
+        case 'scroll':window.scrollBy(0,+t);break
+      }
+    }}
+    w.startStudy({inline,kind,body,review,progress,claude})
+    if(inline)w.document.getElementById('expand').textContent='放大 ↗'
+  }
+  frame.srcdoc=source
+}
+find('close').onclick=()=>find('room').close()
+/*EXAMPLE*/
+for(const [key,x] of [['fast',1.1],['slow',.25]])find(key).onclick=()=>{
+  const r=find('graph').contentDocument.querySelector('input[type=range]')
+  if(r){r.value=x;r.oninput()}
+}
+mount('graph','实验','梯度下降')
+mount('proof','推导',String.raw`x_{k+1}
+x_k-\eta f'(x_k) | 梯度下降更新式 | 沿着导数的反方向，走的距离由学习率和导数共同决定。
+x_k-2\eta x_k | 幂函数求导 | $f(x)=x^2$，所以 $f'(x)=2x$。 | x_k-\eta (2x_k)
+(1-2\eta)x_k | 提取公因式 | 两项里都有 $x_k$。比较 $|1-2\eta|$ 和 1，就能判断到原点的距离如何变化。`)
+mount('code','代码','x = 3\nrate = 1.1\nfor k in range(5):\n    x = x - rate * (2 * x)\n    print(x)')
+</script></html>

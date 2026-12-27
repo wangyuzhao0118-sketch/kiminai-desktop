@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.icns binary
+*.wav binary
+study/vendor/*.min.js linguist-vendored
+study/vendor/*.min.css linguist-vendored

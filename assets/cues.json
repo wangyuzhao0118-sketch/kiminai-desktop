@@ -1,0 +1,98 @@
+{
+  "claude-aside": [
+    3,
+    true
+  ],
+  "claude-ready": [
+    3,
+    true
+  ],
+  "claude-switch": [
+    3,
+    false
+  ],
+  "confirm": [
+    2,
+    true
+  ],
+  "error": [
+    1,
+    true
+  ],
+  "finish": [
+    1,
+    true
+  ],
+  "glass": [
+    1,
+    false
+  ],
+  "kimi-aside": [
+    3,
+    true
+  ],
+  "kimi-ready": [
+    3,
+    true
+  ],
+  "kimi-switch": [
+    3,
+    false
+  ],
+  "open": [
+    2,
+    false
+  ],
+  "paper": [
+    2,
+    false
+  ],
+  "row": [
+    1,
+    false
+  ],
+  "snap": [
+    2,
+    false
+  ],
+  "step": [
+    1,
+    false
+  ],
+  "sum0": [
+    1,
+    false
+  ],
+  "sum1": [
+    1,
+    false
+  ],
+  "sum2": [
+    1,
+    false
+  ],
+  "sum3": [
+    1,
+    false
+  ],
+  "sum4": [
+    1,
+    false
+  ],
+  "swap": [
+    1,
+    false
+  ],
+  "tick": [
+    2,
+    false
+  ],
+  "undo": [
+    2,
+    false
+  ],
+  "write": [
+    1,
+    false
+  ]
+}

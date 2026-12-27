@@ -1,0 +1,13 @@
+基米奈桌面版 · Kiminai Desktop
+Copyright 2026 基米奈桌面版的作者
+
+本项目的原创代码、图标及通用状态图采用 Apache License 2.0。
+宣传视频中的同人角色立绘与贴纸未包含在此仓库中。
+
+数学排版使用 KaTeX 0.16.22，含嵌入样式表的字体。
+https://github.com/KaTeX/KaTeX/tree/v0.16.22
+KaTeX 的 MIT 许可见 study/vendor/LICENSE，字体的 SIL OFL 1.1 许可见 study/vendor/OFL.txt。
+生成的 study.html 中保留这两份许可。
+Rust 依赖的版本和来源见 Cargo.lock，各自保留原有许可。
+AGY、Claude Code 和 Tailscale 由用户另行安装，未包含在此项目中。
+本项目与 Google、Anthropic 均无官方关联。
